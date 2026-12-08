@@ -85,6 +85,40 @@
     }, { passive: true });
   }
 
+  /* ---- keep the hero figure clear of the name at every width ---- */
+  var hero = document.querySelector(".hero");
+  var heroHead = document.querySelector(".hero-head");
+  var heroStage = document.querySelector(".hero-stage");
+  var heroBubble = heroStage ? heroStage.querySelector(".bubble") : null;
+
+  function fitHeroStage() {
+    if (!hero || !heroHead || !heroStage) return;
+    if (!window.matchMedia("(min-width: 861px)").matches) {
+      heroStage.style.top = "";
+      heroStage.style.bottom = "";
+      heroStage.style.height = "";
+      if (heroBubble) heroBubble.style.top = "";
+      return;
+    }
+    var wrapEl = heroStage.offsetParent || hero;
+    var wrapRect = wrapEl.getBoundingClientRect();
+    var anchorEl = hero.querySelector(".hero-sub") || heroHead;
+    var top = Math.round(anchorEl.getBoundingClientRect().bottom - wrapRect.top + 14);
+    var bleed = Math.max(24, Math.round(window.innerHeight * 0.05));
+    var height = Math.max(280, Math.round(window.innerHeight + bleed - wrapRect.top - top));
+    heroStage.style.top = top + "px";
+    heroStage.style.bottom = "auto";
+    heroStage.style.height = height + "px";
+    if (heroBubble) {
+      heroBubble.style.top = Math.round(Math.min(56, Math.max(12, height * 0.09))) + "px";
+    }
+  }
+
+  fitHeroStage();
+  window.addEventListener("resize", fitHeroStage);
+  window.addEventListener("load", fitHeroStage);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroStage);
+
   /* ---- footer year ---- */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
