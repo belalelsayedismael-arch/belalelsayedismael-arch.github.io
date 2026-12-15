@@ -1,0 +1,84 @@
+/* ============================================================
+   Certificates — same paper, hairlines and serif as the timeline
+   ============================================================ */
+
+.cert-learning {
+  padding-bottom: clamp(28px, 4vw, 52px);
+}
+
+.cert-learning .label {
+  display: block;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.cert-learning .chips { margin-bottom: 14px; }
+
+.cert-note {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.cert-row {
+  display: grid;
+  grid-template-columns: clamp(96px, 14vw, 200px) minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 64px);
+  padding-block: clamp(20px, 2.8vw, 34px);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.cert-year {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding-top: 4px;
+}
+
+.cert-name {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.cert-issuer {
+  margin: 0;
+  max-width: 62ch;
+  color: #24241f;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cert-verify {
+  margin: 8px 0 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+.cert-verify a {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+  transition: border-color 0.3s var(--ease);
+}
+
+.cert-verify a:hover { border-color: var(--ink); }
+
+@media (max-width: 720px) {
+  .cert-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .cert-year { padding-top: 0; }
+}
